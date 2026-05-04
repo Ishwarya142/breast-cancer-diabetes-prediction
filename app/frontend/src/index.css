@@ -1,0 +1,144 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* Clinical Copilot palette — stone-based warm neutrals + sage + terra */
+    --background: 30 17% 98%;          /* #FAFAF9 */
+    --foreground: 222 47% 11%;         /* #0F172A */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 222 47% 11%;            /* deep ink slate */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 13% 32%;          /* sage #475E54 */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 30 10% 95%;               /* #F5F5F4 */
+    --muted-foreground: 24 6% 47%;     /* #78716C */
+    --accent: 12 41% 58%;              /* terra #C27365 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 24 6% 90%;               /* stone-200 ~ #E7E5E4 */
+    --input: 24 6% 90%;
+    --ring: 152 13% 32%;
+    --radius: 0.75rem;
+
+    --chart-1: 152 13% 32%;
+    --chart-2: 12 41% 58%;
+    --chart-3: 38 56% 60%;
+    --chart-4: 222 47% 11%;
+    --chart-5: 24 6% 47%;
+}
+
+.dark {
+    --background: 222 47% 6%;
+    --foreground: 30 17% 96%;
+    --card: 222 30% 9%;
+    --card-foreground: 30 17% 96%;
+    --popover: 222 30% 9%;
+    --popover-foreground: 30 17% 96%;
+    --primary: 30 17% 96%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 152 13% 38%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 222 30% 14%;
+    --muted-foreground: 24 6% 65%;
+    --accent: 12 41% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 30% 16%;
+    --input: 222 30% 16%;
+    --ring: 152 13% 50%;
+}
+
+* {
+    border-color: hsl(var(--border));
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    padding: 0;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+    font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.font-mono,
+code {
+    font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+::selection {
+    background: #475e54;
+    color: #fff;
+}
+
+/* Subtle decorative grain for premium clinical feel */
+.bg-grain {
+    background-image:
+        radial-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+        radial-gradient(rgba(15, 23, 42, 0.02) 1px, transparent 1px);
+    background-size: 22px 22px, 11px 11px;
+    background-position: 0 0, 11px 11px;
+}
+
+.hero-grid {
+    background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(
+            to bottom,
+            rgba(15, 23, 42, 0.05) 1px,
+            transparent 1px
+        );
+    background-size: 64px 64px;
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}

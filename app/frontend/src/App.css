@@ -1,0 +1,13 @@
+/* App-level decorative styles only. Theming lives in index.css */
+
+.app-shell {
+    min-height: 100vh;
+    background-color: hsl(var(--background));
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid hsl(var(--border));
+}

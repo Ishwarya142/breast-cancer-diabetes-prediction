@@ -1,0 +1,59 @@
+{
+  "summary": "First iteration end-to-end test of AI Clinical Copilot. Backend: 21/22 pytest cases pass (one was test-side fix; one residual real backend bug — input validation in /api/predict returns 500 instead of 422). Frontend: all critical flows verified — login, register/auto-login, dashboard (hero + stats + disease cards + history), predict (tab switching, form submit), results page (SHAP chart, gauge, doctor and patient AI reports via Claude Sonnet 4.5), mode toggle, logout, protected-route redirect, response caching of LLM reports. Models healthy (diabetes acc 0.78, cancer acc 0.94). SHAP top driver for clinically positive diabetes case is Glucose as expected.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "POST /api/predict",
+        "issue": "When body.data fails strict per-disease Pydantic schema (missing field OR out-of-range value like Glucose=9999), the explicit re-validation `DiabetesInput(**body.data)` / `CancerInput(**body.data)` raises pydantic ValidationError that bubbles up uncaught, causing FastAPI to return HTTP 500 instead of 422. Spec/tests expect 422. Wrap in try/except ValidationError -> raise HTTPException(422, detail=e.errors()).",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Dashboard hero",
+        "issue": "Hero greeting renders as 'Welcome, Dr.' with the user's name missing/empty after the comma, suggesting the name template is not being interpolated correctly (or the demo user's name fallback is empty when stripped of 'Dr. ' prefix). Verify name interpolation in Dashboard.jsx.",
+        "selector": "[data-testid=\"dashboard-hero\"]",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Results page",
+        "issues": [
+          "Recharts logs warnings 'The width(-1) and height(-1) of chart should be greater than 0' during initial mount of ShapBarChart and ProbabilityGauge — cosmetic, charts still render after layout settles. Consider giving ResponsiveContainer a fixed minHeight or rendering chart only after card has mounted to silence the warnings."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix /api/predict validation handling: catch pydantic ValidationError when re-validating with DiabetesInput/CancerInput and return 422 (currently returns 500). This is the single failing API behavior in the test plan.",
+    "Optional: fix Dashboard hero greeting to render user's name correctly.",
+    "Optional: silence recharts width(-1) warnings by guarding chart render or providing minHeight on ResponsiveContainer."
+  ],
+  "critical_code_review_comments": [
+    "server.py is one large file (~712 lines) holding ML training, SHAP, auth, routes, schemas, prompts. Consider splitting into modules: ml/ (training + prediction), auth.py, routes/, prompts.py, schemas.py for maintainability.",
+    "Pydantic ValidationError not handled inside route body — confirmed root cause of 500 on bad input.",
+    "JWT_SECRET in /app/backend/.env still uses placeholder 'change-me-in-production-...'. Acceptable for preview but flag for prod.",
+    "MongoDB ObjectId is correctly excluded everywhere (good).",
+    "All endpoints are /api prefixed and use auth dependency where required (good).",
+    "_id excluded properly in find queries (good)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (newly created — pytest regression suite)"
+  ],
+  "success_rate": {"backend": "95% (21/22 pytest cases — 1 real bug)", "frontend": "100% on critical flows"},
+  "test_credentials": "demo@clinic.com / demo123 (also self-registered fresh users during tests, prefixed test_user_/tester{ts})",
+  "seed_data_creation": "Each pytest run creates 1 fresh test user + a few predictions (cleaned up where possible). LLM reports cached on the prediction documents.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend regression suite at /app/backend/tests/backend_test.py — runs with `pytest backend/tests/backend_test.py -v --junitxml=/app/test_reports/pytest/pytest_results.xml`. Two cases (TestPredict::test_predict_invalid_missing, TestPredict::test_predict_out_of_range) currently fail because /api/predict returns 500 not 422 on Pydantic ValidationError — this is the only outstanding backend bug. After main agent fixes the route to catch ValidationError -> HTTPException(422), all 22 cases should pass. LLM tests rely on EMERGENT_LLM_KEY in /app/backend/.env (live Claude Sonnet 4.5 calls — observed ~7-10s per call, cache works on second call). Frontend critical flows are all green; dashboard is mounted at '/' (NOT '/dashboard') — use [data-testid='dashboard-page'] for waits.",
+  "rca of the issue": "Backend RCA — In server.py line 544-547, after FastAPI parses PredictIn, the handler manually re-validates the inner `data` dict against DiabetesInput/CancerInput. FastAPI only auto-converts Pydantic ValidationError to 422 when raised during request body parsing for top-level params. Errors raised inside the route function are uncaught -> 500. Fix: wrap the re-validation in try/except pydantic.ValidationError and raise HTTPException(status_code=422, detail=e.errors()). Reproduction: POST /api/predict with disease='diabetes' and data containing Glucose=9999 (or missing field) -> HTTP 500. Mitigation: minor server.py change as above."
+}

@@ -1,0 +1,13 @@
+numpy
+pandas
+scikit-learn
+fastapi
+uvicorn
+motor
+pydantic
+python-dotenv
+pyjwt
+bcrypt
+requests
+shap
+# emergentintegrations==0.1.0

@@ -1,0 +1,116 @@
+{
+  "project_info": {
+    "name": "AI Clinical Copilot",
+    "domain": "Clinical Decision Support System",
+    "theme": "light",
+    "archetype": "Archetype 1 (Organic & Earthy) - customized for premium healthtech",
+    "emotion": "Trust, clinical accuracy, calm, and premium."
+  },
+  "colors": {
+    "primary": "#0F172A",
+    "primary_foreground": "#FFFFFF",
+    "secondary": "#475E54",
+    "secondary_foreground": "#FFFFFF",
+    "accent": "#C27365",
+    "accent_foreground": "#FFFFFF",
+    "background": "#FAFAF9",
+    "surface": "#FFFFFF",
+    "muted": "#F5F5F4",
+    "muted_foreground": "#78716C",
+    "border": "#E7E5E4",
+    "risk_high": "#C27365",
+    "risk_low": "#475E54",
+    "risk_medium": "#D9A05B"
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "IBM Plex Sans",
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "bold": 600,
+      "black": 800
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight font-medium text-[#0F172A]",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-medium text-[#0F172A]",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium text-[#0F172A]",
+      "h4": "text-lg sm:text-xl font-medium text-[#0F172A]",
+      "body": "text-base leading-relaxed text-[#0F172A]/80",
+      "small": "text-sm text-[#78716C]",
+      "overline": "text-xs uppercase tracking-[0.2em] font-medium text-[#78716C]"
+    }
+  },
+  "spacing_and_layout": {
+    "general": "Generous spacing. p-8 or p-12 for main sections. Bento grid layouts.",
+    "doctor_mode": {
+      "grid": "grid-cols-1 md:grid-cols-4 gap-4",
+      "card_padding": "p-4 or p-6",
+      "radius": "rounded-lg",
+      "shadow": "shadow-sm"
+    },
+    "patient_mode": {
+      "grid": "grid-cols-1 md:grid-cols-2 gap-8",
+      "card_padding": "p-8 or p-10",
+      "radius": "rounded-2xl",
+      "shadow": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]"
+    }
+  },
+  "components": {
+    "card": "border border-stone-200 bg-white transition-all duration-300",
+    "button_primary": "bg-[#0F172A] text-white hover:bg-[#0F172A]/90 hover:text-white rounded-md px-6 py-2 transition-colors",
+    "button_secondary": "bg-[#475E54] text-white hover:bg-[#475E54]/90 hover:text-white rounded-md px-6 py-2 transition-colors",
+    "input": "bg-white border border-stone-200 rounded-md focus:ring-2 focus:ring-[#475E54]/20 focus:border-[#475E54] transition-all",
+    "toggle_switch": "bg-stone-100 p-1 rounded-full border border-stone-200 inline-flex",
+    "toggle_active_doctor": "bg-[#0F172A] text-white shadow-sm",
+    "toggle_active_patient": "bg-[#475E54] text-white shadow-sm"
+  },
+  "charts_and_data": {
+    "library": "recharts",
+    "shap_positive": "#C27365",
+    "shap_negative": "#475E54",
+    "gauge_track": "#F5F5F4"
+  },
+  "motion": {
+    "framer_motion_enabled": true,
+    "page_transition": {
+      "initial": { "opacity": 0, "y": 10 },
+      "animate": { "opacity": 1, "y": 0 },
+      "transition": { "duration": 0.4, "ease": "easeOut" }
+    },
+    "mode_toggle_layout": true,
+    "hover_card": {
+      "whileHover": { "y": -2 },
+      "transition": { "duration": 0.2 }
+    }
+  },
+  "media": {
+    "images": {
+      "login_hero": {
+        "url": "https://images.pexels.com/photos/2078266/pexels-photo-2078266.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Subtle abstract background with soft green gradient tones, perfect for the split-screen login page background to evoke calm and premium medical tech."
+      },
+      "dashboard_banner": {
+        "url": "https://images.unsplash.com/photo-1756144818191-93901f1a3cd9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwyfHxzb2Z0JTIwc2FnZSUyMGdyZWVuJTIwYWJzdHJhY3QlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3NzE3OTUwN3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract green fabric texture, use as an accent background for headers or patient profile banners."
+      },
+      "clinic_atmosphere": {
+        "url": "https://images.pexels.com/photos/19921278/pexels-photo-19921278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Modern hospital corridor. Can be used for marketing cards, onboarding, or default empty states."
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "IMPORTANT: Load and apply 'Outfit' font for headings and 'IBM Plex Sans' for body text (use Google Fonts import in index.css if next/font is not available).",
+    "In tailwind.config.js, extend colors with primary (#0F172A), secondary (#475E54), accent (#C27365), background (#FAFAF9).",
+    "Do NOT use pure #000000 or default Slate/Zinc generic grays. Stick strictly to the warm stone-based neutral palette.",
+    "Implement the 'Doctor/Patient Mode' Toggle as a prominent floating pill/switch at the top of the Results page.",
+    "DOCTOR MODE styling: Dense layout, small text, grid-cols-4. Use Recharts BarChart to display SHAP feature importance. Border radius should be 'rounded-lg', padding 'p-4'.",
+    "PATIENT MODE styling: Spacious layout, conversational text, grid-cols-2. Hide raw SHAP charts and show a friendly LLM summary and risk level gauge. Border radius should be 'rounded-2xl', padding 'p-8'.",
+    "Use 'framer-motion' layout prop (<motion.div layout>) on the grid containers and cards so that toggling between Doctor/Patient modes smoothly animates the resizing.",
+    "Use Shadcn form inputs but ensure they have 'bg-white border-stone-200' and focus rings matching the secondary color.",
+    "All interactive elements MUST include a 'data-testid' attribute (e.g., data-testid='login-submit-button', data-testid='mode-toggle').",
+    "Use lucide-react for all iconography. Use Phosphor Icons (@phosphor-icons/react) if you need duotone high-end icons."
+  ]
+}
